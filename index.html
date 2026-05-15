@@ -1,18 +1,2030 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-<link rel="stylesheet" href="style.css"/>
-<title> Page de Cedric </title>
-<meta charset="UTF-8">
-</head>
+  <!-- ============================================================
+       META & SEO
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cédric — Data Analyst basé à Lille. 18 ans de terrain en relation client, aujourd'hui spécialisé Python, SQL, Power BI. Disponible pour alternance et CDI." />
+  <meta name="keywords" content="Data Analyst, Business Intelligence, Power BI, Python, SQL, Lille, BI Analyst, Reconversion Data" />
+  <meta name="author" content="Cédric" />
+  <meta name="theme-color" content="#F5F1E8" />
 
+  <!-- URL canonique -->
+  <link rel="canonical" href="https://chavattecedric-cloud.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chavattecedric-cloud.github.io/" />
+  <meta property="og:title" content="Cédric Chavatte — Data Analyst | Portfolio" />
+  <meta property="og:description" content="Transformer 18 ans de terrain client en insights data actionnables. Python, SQL, Power BI. Basé à Lille." />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Cédric Chavatte — Portfolio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cédric Chavatte — Data Analyst" />
+  <meta name="twitter:description" content="Portfolio Data Analyst — Python, SQL, Power BI. Disponible pour alternance et CDI." />
+
+  <title>Cédric Chavatte — Data Analyst | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,30..100;1,9..144,300..900,30..100&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. RESET & VARIABLES
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Palette — Editorial Light / Galerie d'art */
+      --bg-primary: #F5F1E8;
+      --bg-secondary: #ECE6D9;
+      --bg-elevated: #E5DECE;
+      --bg-card: rgba(255, 252, 245, 0.55);
+
+      --text-primary: #1A1814;
+      --text-secondary: #4A463F;
+      --text-muted: #8A857B;
+
+      --accent: #E84A1F;          /* Vermillon électrique — signature */
+      --accent-glow: rgba(232, 74, 31, 0.25);
+      --accent-warm: #1A1F3A;     /* Encre nuit — accent secondaire */
+      --danger: #C0392B;
+
+      --border: rgba(26, 24, 20, 0.12);
+      --border-hover: rgba(232, 74, 31, 0.5);
+
+      /* Typographies */
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Geist", -apple-system, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+
+      /* Espacements */
+      --max-width: 1280px;
+      --section-padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem);
+
+      /* Transitions */
+      --ease: cubic-bezier(0.65, 0.05, 0.36, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Sur mobile / tactile : on rétablit le curseur natif */
+    @media (hover: none) {
+      body { cursor: auto; }
+    }
+
+    /* Grain de fond — texture éditoriale subtile */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ============================================================
+       2. CURSEUR CUSTOM
+       ============================================================ */
+    .cursor,
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10000;
+      will-change: transform;
+    }
+
+    .cursor {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--text-primary);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+    }
+
+    .cursor-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--text-primary);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor.hover {
+      width: 64px;
+      height: 64px;
+      border-color: var(--accent);
+    }
+
+    @media (hover: none) {
+      .cursor, .cursor-dot { display: none; }
+    }
+
+    /* ============================================================
+       3. TYPOGRAPHIE GLOBALE
+       ============================================================ */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144, "SOFT" 50;
+    }
+
+    h1 { font-size: clamp(3rem, 9vw, 7.5rem); }
+    h2 { font-size: clamp(2.25rem, 5vw, 4rem); }
+    h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    /* ============================================================
+       4. NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem clamp(1.25rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s var(--ease-out);
+    }
+
+    .nav.scrolled {
+      padding: 0.85rem clamp(1.25rem, 5vw, 4rem);
+      background: rgba(245, 241, 232, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      cursor: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.5rem 0;
+      color: var(--text-secondary);
+      transition: color 0.3s var(--ease-out);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--text-primary);
+      position: relative;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 1px;
+      background: var(--text-primary);
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .menu-toggle span::before { top: -5px; }
+    .menu-toggle span::after  { top: 5px; }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-secondary);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* ============================================================
+       5. SECTION HERO
+       ============================================================ */
+    #hero {
+      min-height: 100vh;
+      padding: var(--section-padding);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 968px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-text h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+
+    .typewriter-line {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      min-height: 2em;
+    }
+
+    .typewriter-line .prefix {
+      color: var(--accent);
+      margin-right: 0.5em;
+    }
+
+    .typewriter::after {
+      content: "▊";
+      color: var(--accent);
+      animation: blink 1s steps(2) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-tagline {
+      max-width: 540px;
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: none;
+      transition: all 0.4s var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid transparent;
+      background: none;
+      color: inherit;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Visualisation hero — graphique SVG animé */
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 480px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-visual .bar {
+      transform-origin: bottom;
+      animation: bar-grow 4s ease-in-out infinite;
+    }
+
+    .hero-visual .bar:nth-child(1) { animation-delay: 0.1s; }
+    .hero-visual .bar:nth-child(2) { animation-delay: 0.2s; }
+    .hero-visual .bar:nth-child(3) { animation-delay: 0.3s; }
+    .hero-visual .bar:nth-child(4) { animation-delay: 0.4s; }
+    .hero-visual .bar:nth-child(5) { animation-delay: 0.5s; }
+    .hero-visual .bar:nth-child(6) { animation-delay: 0.6s; }
+    .hero-visual .bar:nth-child(7) { animation-delay: 0.7s; }
+
+    @keyframes bar-grow {
+      0%, 100% { transform: scaleY(0.3); }
+      50%      { transform: scaleY(1); }
+    }
+
+    .hero-visual .line-path {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: draw-line 4s ease-in-out infinite;
+    }
+
+    @keyframes draw-line {
+      0%   { stroke-dashoffset: 600; }
+      40%  { stroke-dashoffset: 0; }
+      60%  { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -600; }
+    }
+
+    .hero-visual .data-point {
+      animation: pulse-point 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-point {
+      0%, 100% { r: 4; opacity: 1; }
+      50%      { r: 7; opacity: 0.6; }
+    }
+
+    .hero-visual-label {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .label-tl { top: 8%; left: -2%; }
+    .label-tr { top: 8%; right: -2%; color: var(--accent); }
+    .label-bl { bottom: 4%; left: -2%; }
+    .label-br { bottom: 4%; right: -2%; color: var(--accent-warm); }
+
+    /* Indicateur de scroll */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: bounce-soft 2.5s ease-in-out infinite;
+    }
+
+    .scroll-indicator::after {
+      content: "";
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    @keyframes bounce-soft {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
+      50%      { transform: translate(-50%, 8px); opacity: 1; }
+    }
+
+    /* ============================================================
+       6. SECTION À PROPOS
+       ============================================================ */
+    section {
+      padding: var(--section-padding);
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+      max-width: 700px;
+    }
+
+    .section-header h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 968px) {
+      #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 580px;
+    }
+
+    .about-text p strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .about-text .quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: var(--text-primary);
+      border-left: 2px solid var(--accent);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      padding: 2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.4s var(--ease-out);
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      font-variation-settings: "opsz" 144, "SOFT" 100;
+    }
+
+    .stat-number .suffix {
+      color: var(--text-primary);
+      font-size: 0.6em;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       7. SECTION COMPÉTENCES — BENTO GRID
+       ============================================================ */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(220px, auto);
+      gap: 1rem;
+    }
+
+    .bento-card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+
+    .bento-card:hover::before {
+      opacity: 0.4;
+    }
+
+    .bento-card.span-2 { grid-column: span 2; }
+    .bento-card.span-row { grid-row: span 2; }
+
+    .bento-card .icon {
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bento-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .skill-list li {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .bento-card:hover .skill-list li {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    /* Cartes spéciales */
+    .bento-card.featured {
+      background: linear-gradient(135deg, rgba(232, 74, 31, 0.08), rgba(26, 31, 58, 0.04));
+      border-color: rgba(232, 74, 31, 0.25);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 1.5s var(--ease-out);
+    }
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-percent {
+      color: var(--accent);
+    }
+
+    @media (max-width: 968px) {
+      .bento {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bento-card.span-2 { grid-column: span 2; }
+    }
+
+    @media (max-width: 600px) {
+      .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .bento-card.span-2, .bento-card.span-row { grid-column: span 1; grid-row: span 1; }
+      .bento-card { min-height: 200px; }
+    }
+
+    /* ============================================================
+       8. SECTION PROJETS
+       ============================================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .projects-grid article:first-child {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .projects-grid article:first-child { grid-column: span 1; }
+    }
+
+    .project-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--ease-out);
+      cursor: none;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(26, 24, 20, 0.12);
+    }
+
+    .project-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .project-meta .badge {
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      transition: color 0.3s var(--ease-out);
+    }
+
+    .project-card:hover h3 {
+      color: var(--accent);
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      color: var(--text-secondary);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      transition: gap 0.3s var(--ease-out), color 0.3s var(--ease-out);
+    }
+
+    .project-link:hover {
+      color: var(--accent);
+      gap: 0.9rem;
+    }
+
+    /* ============================================================
+       9. SECTION PARCOURS — TIMELINE
+       ============================================================ */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--border) 50%, transparent);
+      opacity: 0.4;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+      height: 0;
+      transition: height 1.5s var(--ease-out);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 1rem 0 3.5rem 2.5rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 1.25rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      transition: all 0.4s var(--ease-out);
+    }
+
+    .timeline-item.active::before {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(232, 74, 31, 0.15), 0 0 20px var(--accent-glow);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item .place {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-item p {
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    /* ============================================================
+       10. SECTION CONTACT
+       ============================================================ */
+    #contact {
+      padding-bottom: 8rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    @media (max-width: 968px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .contact-intro h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-intro p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      max-width: 480px;
+    }
+
+    .contact-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+      background: rgba(232, 74, 31, 0.06);
+    }
+
+    .contact-status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent-glow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      transition: all 0.3s var(--ease-out);
+      cursor: none;
+    }
+
+    .contact-link span {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+    }
+
+    .contact-link strong {
+      color: var(--text-primary);
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s var(--ease-out);
+    }
+
+    .contact-link:hover {
+      padding-left: 0.75rem;
+    }
+
+    .contact-link:hover strong {
+      color: var(--accent);
+    }
+
+    .contact-link svg {
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .contact-link:hover svg {
+      transform: translate(4px, -4px);
+    }
+
+    /* Formulaire */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color 0.3s var(--ease-out);
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+      min-height: 1em;
+    }
+
+    .form-feedback {
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(232, 74, 31, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .form-feedback.show {
+      display: block;
+      animation: slide-up 0.4s var(--ease-out);
+    }
+
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       11. FOOTER
+       ============================================================ */
+    footer {
+      padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       12. ANIMATIONS REVEAL AU SCROLL
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       13. EASTER EGG — PLUIE DE CHIFFRES
+       ============================================================ */
+    .digit-rain {
+      position: fixed;
+      top: -20px;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      text-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    /* ============================================================
+       14. PRÉFÉRENCE MOTION RÉDUITE
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
 <body>
-<h1> campus </h1>
-<a href= "http://www.wildcodeschool.com"> Wildcodeschool </a>
-<p> Et voilà le texte de la page</p>
-<h2> On peut créer jusqu'à six niveaux de titres en HTML </h2>
-<img src= "https://stickerdeco.fr/wp-content/uploads/2018/08/sticker-mural-troll-face-02-1.jpg">
-<p> Et voici un autre paragraphe </p>
-<p> Je viens d'éditer ce fichier en local ! </p>
+
+  <!-- ============================================================
+       CURSEUR CUSTOM
+       ============================================================ -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="logo" aria-label="Retour en haut">Cédric<span>.</span></a>
+
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="nav-cta">Me contacter →</a>
+
+    <button class="menu-toggle" aria-label="Menu" id="menuToggle">
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         SECTION HERO
+         ============================================================ -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow reveal">Data Analyst — Lille</p>
+          <h1 class="reveal" id="hero-title">
+            Des données <em>brutes</em><br />
+            aux décisions<br />
+            qui comptent.
+          </h1>
+
+          <p class="typewriter-line reveal reveal-delay-1">
+            <span class="prefix">$</span><span class="typewriter" id="typewriter"></span>
+          </p>
+
+          <p class="hero-tagline reveal reveal-delay-2">
+            18 ans en première ligne d'un centre de contact mondial.<br />
+            Aujourd'hui, je transforme cette intuition terrain en analyses Power BI, modèles SQL et insights Python actionnables.
+          </p>
+
+          <div class="hero-cta reveal reveal-delay-3">
+            <a href="#projects" class="btn btn-primary">
+              Voir mes projets
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Échanger
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Visualisation animée — graphique de données stylisé -->
+        <div class="hero-visual reveal reveal-delay-2" aria-hidden="true">
+          <span class="hero-visual-label label-tl">// kpi.live</span>
+          <span class="hero-visual-label label-tr">+12.4%</span>
+          <span class="hero-visual-label label-bl">2024 — 2026</span>
+          <span class="hero-visual-label label-br">forecast →</span>
+
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grille de fond -->
+            <g stroke="rgba(26, 24, 20, 0.1)" stroke-width="1">
+              <line x1="40" y1="80"  x2="360" y2="80"  />
+              <line x1="40" y1="160" x2="360" y2="160" />
+              <line x1="40" y1="240" x2="360" y2="240" />
+              <line x1="40" y1="320" x2="360" y2="320" />
+            </g>
+
+            <!-- Barres animées -->
+            <g>
+              <rect class="bar" x="60"  y="200" width="28" height="120" rx="3" fill="rgba(232, 74, 31, 0.25)" />
+              <rect class="bar" x="100" y="160" width="28" height="160" rx="3" fill="rgba(232, 74, 31, 0.4)" />
+              <rect class="bar" x="140" y="220" width="28" height="100" rx="3" fill="rgba(232, 74, 31, 0.3)" />
+              <rect class="bar" x="180" y="120" width="28" height="200" rx="3" fill="rgba(232, 74, 31, 0.6)" />
+              <rect class="bar" x="220" y="180" width="28" height="140" rx="3" fill="rgba(26, 31, 58, 0.5)" />
+              <rect class="bar" x="260" y="100" width="28" height="220" rx="3" fill="#E84A1F" />
+              <rect class="bar" x="300" y="140" width="28" height="180" rx="3" fill="rgba(232, 74, 31, 0.45)" />
+            </g>
+
+            <!-- Ligne de tendance -->
+            <path class="line-path"
+                  d="M 75 250 Q 130 220 155 200 T 235 130 T 315 110"
+                  fill="none"
+                  stroke="#1A1F3A"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+
+            <!-- Points de données -->
+            <circle class="data-point" cx="75"  cy="250" r="4" fill="#1A1F3A" />
+            <circle class="data-point" cx="155" cy="200" r="4" fill="#1A1F3A" style="animation-delay: 0.3s;" />
+            <circle class="data-point" cx="235" cy="130" r="4" fill="#1A1F3A" style="animation-delay: 0.6s;" />
+            <circle class="data-point" cx="315" cy="110" r="4" fill="#1A1F3A" style="animation-delay: 0.9s;" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        Scroll
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION À PROPOS
+         ============================================================ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-header reveal">
+        <p class="eyebrow">01 / À propos</p>
+        <h2 id="about-title">Une <em>double lecture</em> de la donnée.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            <strong>D'où je viens.</strong> Près de deux décennies chez Teleperformance, en première ligne d'un centre de contact international. J'ai vécu de l'intérieur ce que la donnée tente de décrire à distance : la voix du client, les frictions invisibles, les KPI qui ont du sens et ceux qui n'en ont pas.
+          </p>
+
+          <p class="quote">
+            « Je ne lis pas seulement les chiffres — je comprends ce qu'ils racontent du terrain. »
+          </p>
+
+          <p>
+            <strong>Ce que je construis.</strong> Une lecture business de la donnée. Tableaux Power BI orientés décision, modèles SQL structurés, automatisations Python pour fluidifier les analyses récurrentes. Je certifie actuellement un titre RNCP niveau 6 (Wild Code School) et vise un alternance niveau 7 pour aller plus loin.
+          </p>
+
+          <p>
+            <strong>Où je vais.</strong> Business Data Analyst aujourd'hui, BI Manager demain. Mon objectif : faire le pont entre les équipes opérationnelles et la data team, en parlant les deux langues couramment.
+          </p>
+        </div>
+
+        <div class="stats-grid reveal reveal-delay-2">
+          <div class="stat-card">
+            <div class="stat-number" data-count="18"><span class="counter">0</span><span class="suffix">ans</span></div>
+            <div class="stat-label">Expérience client</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number" data-count="70"><span class="counter">0</span><span class="suffix">/jour</span></div>
+            <div class="stat-label">Contacts traités</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number" data-count="4"><span class="counter">0</span></div>
+            <div class="stat-label">KPI suivis quotidiennement</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-number" data-count="30"><span class="counter">0</span><span class="suffix">+</span></div>
+            <div class="stat-label">Collaborateurs formés</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION COMPÉTENCES — BENTO GRID
+         ============================================================ -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-header reveal">
+        <p class="eyebrow">02 / Compétences</p>
+        <h2 id="skills-title">La stack technique, <em>au service du business</em>.</h2>
+      </div>
+
+      <div class="bento">
+        <!-- Carte Python — featured large -->
+        <div class="bento-card span-2 featured reveal">
+          <div>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 2v6M5 8h14M3 14h18M5 14v6h14v-6"></path>
+              <circle cx="9" cy="17" r="0.5" fill="currentColor"></circle>
+            </svg>
+            <h3>Analyse Python</h3>
+            <p>pandas, numpy, matplotlib, seaborn. Manipulation de datasets, scripts d'automatisation, EDA et nettoyage, premiers pas en machine learning avec scikit-learn.</p>
+          </div>
+          <ul class="skill-list">
+            <li>pandas</li><li>numpy</li><li>matplotlib</li><li>seaborn</li><li>scikit-learn</li>
+          </ul>
+        </div>
+
+        <!-- SQL -->
+        <div class="bento-card reveal reveal-delay-1">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+            <path d="M3 12a9 3 0 0 0 18 0"></path>
+          </svg>
+          <h3>SQL / MySQL</h3>
+          <ul class="skill-list">
+            <li>JOIN</li><li>CTE</li><li>Window</li><li>Index</li>
+          </ul>
+        </div>
+
+        <!-- Power BI — span row -->
+        <div class="bento-card span-row reveal reveal-delay-2">
+          <div>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+              <rect x="14" y="9" width="7" height="12" rx="1"></rect>
+            </svg>
+            <h3>Power BI<br />& DAX</h3>
+            <p>Modélisation en étoile, mesures DAX avancées, dashboards orientés décision.</p>
+          </div>
+          <ul class="skill-list">
+            <li>DAX</li><li>Power Query</li><li>M</li><li>Étoile</li><li>RLS</li>
+          </ul>
+        </div>
+
+        <!-- Excel -->
+        <div class="bento-card reveal reveal-delay-3">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+          </svg>
+          <h3>Excel avancé</h3>
+          <ul class="skill-list">
+            <li>TCD</li><li>RECHERCHEX</li><li>Power Query</li>
+          </ul>
+        </div>
+
+        <!-- Soft skills — span 2 -->
+        <div class="bento-card span-2 reveal reveal-delay-3">
+          <div>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <h3>Soft skills</h3>
+            <p>Pédagogie acquise en formant 30+ collaborateurs, communication client, esprit produit, écoute active. La data sans contexte humain, c'est juste des chiffres.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION PROJETS
+         ============================================================ -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-header reveal">
+        <p class="eyebrow">03 / Projets</p>
+        <h2 id="projects-title">Quelques <em>cas concrets</em>.</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card reveal">
+          <div class="project-meta">
+            <span>2026 / Projet école</span>
+            <span class="badge">Machine Learning</span>
+          </div>
+          <h3>Système de recommandation de films</h3>
+          <p>
+            Mission pour un cinéma indépendant de la Creuse en transition digitale. Étude de marché locale, exploration et nettoyage des datasets IMDb et TMDB (7M+ titres), puis moteur de recommandation entraîné avec scikit-learn. Restitution via dashboard KPI et démo interactive.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>pandas</span><span>scikit-learn</span><span>seaborn</span><span>TMDB</span><span>IMDb</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1">
+          <div class="project-meta">
+            <span>2026 / Python</span>
+            <span class="badge">pandas</span>
+          </div>
+          <h3>Analyse de churn client</h3>
+          <p>
+            Pipeline d'analyse Python sur jeu de données télécom : nettoyage, feature engineering, segmentation des profils à risque et restitution graphique. Notebook documenté reproductible.
+          </p>
+          <div class="project-tags">
+            <span>Python</span><span>pandas</span><span>matplotlib</span><span>EDA</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-2">
+          <div class="project-meta">
+            <span>2025 / SQL</span>
+            <span class="badge">MySQL</span>
+          </div>
+          <h3>Modélisation BDD e-commerce</h3>
+          <p>
+            Conception complète d'une base relationnelle MySQL (MCD/MLD) pour un site e-commerce fictif : 12 tables, contraintes d'intégrité, requêtes analytiques avec CTE et fonctions fenêtre.
+          </p>
+          <div class="project-tags">
+            <span>MySQL</span><span>Merise</span><span>CTE</span><span>Window</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION PARCOURS — TIMELINE
+         ============================================================ -->
+    <section id="parcours" aria-labelledby="parcours-title">
+      <div class="section-header reveal">
+        <p class="eyebrow">04 / Parcours</p>
+        <h2 id="parcours-title">Un <em>fil conducteur</em>, deux carrières.</h2>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-line" id="timelineLine"></div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-date">2026 — En cours</div>
+          <h3>MBA Data Science & BI <span style="color: var(--text-muted); font-size: 0.7em;">(visé)</span></h3>
+          <p class="place">Epitech Digital · Format alternance</p>
+          <p>Niveau 7 RNCP, spécialisation Business Intelligence. Objectif : passer du rôle d'analyste à celui de chef de projet data, capable de cadrer un besoin et de livrer une stack complète.</p>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-date">2025 — 2026</div>
+          <h3>Certification Data Analyst</h3>
+          <p class="place">Wild Code School · RNCP niveau 6</p>
+          <p>Reconversion intensive : Python (pandas, EDA), SQL/MySQL (modélisation, requêtes complexes), Power BI (DAX, modèle étoile), data viz et restitution.</p>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-date">2007 — 2025</div>
+          <h3>Conseiller client front-line</h3>
+          <p class="place">Teleperformance · Lille</p>
+          <p>~18 ans en relation client directe. Suivi quotidien des KPI (AHT, FCR, CSAT, NPS), formation de 30+ collaborateurs, exposition aux outils de pilotage et aux process qualité d'un acteur global.</p>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-date">Avant 2007</div>
+          <h3>Certifications IT (MCSE, MCSA)</h3>
+          <p class="place">Microsoft</p>
+          <p>Premier socle technique avant la bascule vers la relation client. Aujourd'hui réactivé et augmenté par la dimension analytique.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION CONTACT
+         ============================================================ -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid">
+
+        <div class="contact-intro reveal">
+          <p class="eyebrow">05 / Contact</p>
+          <h2 id="contact-title">Travaillons <em>ensemble</em>.</h2>
+
+          <div class="contact-status">Disponible pour alternance & CDI</div>
+
+          <p>
+            Vous recherchez un Data Analyst capable de comprendre vos opérations terrain autant que vos cubes Power BI ? Discutons-en.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:chavatte.cedric@gmail.com" class="contact-link" aria-label="Envoyer un email">
+              <span>Email</span>
+              <strong>
+                chavatte.cedric@gmail.com
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </strong>
+            </a>
+
+            <a href="https://www.linkedin.com/in/cedric-chavatte-a90085399/" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Profil LinkedIn">
+              <span>LinkedIn</span>
+              <strong>
+                /in/cedric-chavatte
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </strong>
+            </a>
+
+            <a href="https://github.com/chavattecedric-cloud" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="GitHub">
+              <span>GitHub</span>
+              <strong>
+                /chavattecedric-cloud
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </strong>
+            </a>
+
+            <a href="#" class="contact-link" aria-label="Localisation">
+              <span>Basé à</span>
+              <strong>Lille, Hauts-de-France</strong>
+            </a>
+          </div>
+        </div>
+
+        <form class="form reveal reveal-delay-1" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" required autocomplete="name" />
+            <div class="form-error" id="error-name" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+            <div class="form-error" id="error-email" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Objet</label>
+            <input type="text" id="subject" name="subject" />
+            <div class="form-error" id="error-subject" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+            <div class="form-error" id="error-message" aria-live="polite"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Envoyer
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+
+          <div class="form-feedback" id="formFeedback" role="status">
+            ✓ Merci. Votre message ouvrira votre client mail dans une nouvelle fenêtre.
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <span>© 2026 — Cédric · Data Analyst</span>
+    <span>Indice : tape « data » sur ton clavier 🌱</span>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1. CURSEUR CUSTOM
+       ============================================================ */
+    const cursor = document.querySelector('.cursor');
+    const cursorDot = document.querySelector('.cursor-dot');
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    });
+
+    // Lerp pour suivre la souris en douceur
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.18;
+      cursorY += (mouseY - cursorY) * 0.18;
+      cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Hover state sur éléments interactifs
+    document.querySelectorAll('a, button, .project-card, .stat-card, input, textarea').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    /* ============================================================
+       2. NAVIGATION — STATE AU SCROLL + MENU MOBILE
+       ============================================================ */
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Fermer le menu mobile au clic sur un lien
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    /* ============================================================
+       3. EFFET TYPEWRITER — HERO
+       ============================================================ */
+    const phrases = [
+      'data --> insight --> decision',
+      'whoami → Data Analyst',
+      'sql + python + powerbi',
+      'ex-conseiller, futur BI Manager'
+    ];
+    const tw = document.getElementById('typewriter');
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typewriter() {
+      const current = phrases[phraseIndex];
+      if (!isDeleting) {
+        tw.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typewriter, 2200);
+          return;
+        }
+        setTimeout(typewriter, 60);
+      } else {
+        tw.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(typewriter, 400);
+          return;
+        }
+        setTimeout(typewriter, 30);
+      }
+    }
+    typewriter();
+
+    /* ============================================================
+       4. INTERSECTION OBSERVER — REVEAL AU SCROLL
+       ============================================================ */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ============================================================
+       5. COMPTEURS ANIMÉS
+       ============================================================ */
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.parentElement.dataset.count, 10);
+          const duration = 1800;
+          const start = performance.now();
+
+          const tick = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            // Ease-out cubique
+            const eased = 1 - Math.pow(1 - progress, 3);
+            entry.target.textContent = Math.floor(target * eased);
+            if (progress < 1) requestAnimationFrame(tick);
+            else entry.target.textContent = target;
+          };
+          requestAnimationFrame(tick);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    /* ============================================================
+       6. BARRES DE PROGRESSION — SKILLS
+       ============================================================ */
+    const progressObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const w = entry.target.dataset.width;
+          entry.target.style.width = w + '%';
+          progressObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.progress-fill').forEach(el => progressObserver.observe(el));
+
+    /* ============================================================
+       7. EFFET HOVER GLOW — BENTO CARDS (lumière qui suit la souris)
+       ============================================================ */
+    document.querySelectorAll('.bento-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      });
+    });
+
+    /* ============================================================
+       8. TIMELINE — LIGNE QUI SE TRACE
+       ============================================================ */
+    const timeline = document.getElementById('timeline');
+    const timelineLine = document.getElementById('timelineLine');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Active la ligne et tous les items déjà visibles
+          const total = timelineItems.length;
+          let visibleCount = 0;
+          timelineItems.forEach(item => {
+            const r = item.getBoundingClientRect();
+            if (r.top < window.innerHeight * 0.85) {
+              item.classList.add('active');
+              visibleCount++;
+            }
+          });
+          const ratio = Math.min(visibleCount / total, 1);
+          timelineLine.style.height = (timeline.offsetHeight * ratio) + 'px';
+        }
+      });
+    }, { threshold: 0 });
+
+    if (timeline) timelineObserver.observe(timeline);
+
+    // Mise à jour continue de la timeline au scroll
+    window.addEventListener('scroll', () => {
+      let visibleCount = 0;
+      timelineItems.forEach(item => {
+        const r = item.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.75) {
+          item.classList.add('active');
+          visibleCount++;
+        }
+      });
+      if (timeline) {
+        const total = timelineItems.length;
+        const ratio = Math.min(visibleCount / total, 1);
+        timelineLine.style.height = (timeline.offsetHeight * ratio) + 'px';
+      }
+    }, { passive: true });
+
+    /* ============================================================
+       9. FORMULAIRE — VALIDATION + MAILTO FALLBACK
+       ============================================================ */
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    function showError(field, message) {
+      document.getElementById('error-' + field).textContent = message;
+    }
+
+    function clearError(field) {
+      document.getElementById('error-' + field).textContent = '';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value.trim() || 'Contact via portfolio';
+      const message = form.message.value.trim();
+
+      // Validation
+      if (!name) { showError('name', 'Merci de renseigner votre nom.'); valid = false; }
+      else clearError('name');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) { showError('email', 'Email invalide.'); valid = false; }
+      else clearError('email');
+
+      if (!message) { showError('message', 'Merci d\'écrire un petit message.'); valid = false; }
+      else clearError('message');
+
+      if (!valid) return;
+
+      // Fallback mailto
+      const body = `Bonjour Cédric,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0A--%0D%0A${encodeURIComponent(name)}%0D%0A${encodeURIComponent(email)}`;
+      window.location.href = `mailto:chavatte.cedric@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+      feedback.classList.add('show');
+      setTimeout(() => feedback.classList.remove('show'), 6000);
+    });
+
+    /* ============================================================
+       10. EASTER EGG — TAPE "DATA" POUR FAIRE PLEUVOIR DES CHIFFRES
+       ============================================================ */
+    let buffer = '';
+    const triggerWord = 'data';
+
+    document.addEventListener('keydown', (e) => {
+      // On ignore si on est dans un input/textarea
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      buffer += e.key.toLowerCase();
+      if (buffer.length > triggerWord.length) buffer = buffer.slice(-triggerWord.length);
+
+      if (buffer === triggerWord) {
+        digitRain();
+        buffer = '';
+      }
+    });
+
+    function digitRain() {
+      const chars = '0123456789ABCDEF.';
+      const count = 80;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'digit-rain';
+        span.textContent = chars[Math.floor(Math.random() * chars.length)];
+        span.style.left = (Math.random() * 100) + 'vw';
+        span.style.fontSize = (0.7 + Math.random() * 1.2) + 'rem';
+        span.style.opacity = (0.4 + Math.random() * 0.6).toString();
+
+        document.body.appendChild(span);
+
+        const duration = 1800 + Math.random() * 2500;
+        const delay = Math.random() * 800;
+
+        span.animate([
+          { transform: 'translateY(-20px)', opacity: 0 },
+          { opacity: 1, offset: 0.1 },
+          { transform: `translateY(${window.innerHeight + 40}px)`, opacity: 0 }
+        ], { duration, delay, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' });
+
+        setTimeout(() => span.remove(), duration + delay + 100);
+      }
+    }
+
+    /* ============================================================
+       11. SMOOTH SCROLL CUSTOM (ancres internes)
+       ============================================================ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
 </body>
 </html>
