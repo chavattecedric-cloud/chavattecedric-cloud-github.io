@@ -27,7 +27,7 @@ Data Analyst en reconversion, basé dans la région de Lille. Ce portfolio prés
 ## Me contacter
 
 - 📧 chavatte.cedric@gmail.com
-- 💼 [LinkedIn](https://www.linkedin.com/in/cedric-chavatte-a90085399/)
+- 💼 [LinkedIn](https://www.linkedin.com/in/cedric-chavatte-data/)
 - 📍 Lille, Hauts-de-France
 
 ---
